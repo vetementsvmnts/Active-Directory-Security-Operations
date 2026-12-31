@@ -1,3 +1,5 @@
+![RazorBlack Banner](https://raw.githubusercontent.com/vetementsvmnts/Active-Directory-Security-Operations/main/Offensive/RazorBlack/Assets/RazorBlackBanner.png)
+
 # Active Directory Security Assessment — RazorBlack (HAVEN-DC)
 
 **Domain:** `raz0rblack.thm`
