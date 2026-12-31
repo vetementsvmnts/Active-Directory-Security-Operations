@@ -1,5 +1,3 @@
-![RazorBlack Banner](https://raw.githubusercontent.com/vetementsvmnts/Active-Directory-Security-Operations/main/Offensive/RazorBlack/Assets/RazorBlackBanner.png)
-
 # Active Directory Security Assessment — RazorBlack (HAVEN-DC)
 
 **Domain:** `raz0rblack.thm`
@@ -7,6 +5,7 @@
 **Objective:** Assess Active Directory attack surface, validate credential exposure, and demonstrate domain compromise path.
 **Classification:** Public Portfolio / Sanitized Technical Report
 
+![RazorBlack Banner](https://raw.githubusercontent.com/vetementsvmnts/Active-Directory-Security-Operations/main/Offensive/RazorBlack/Assets/RazorBlackBanner.png)
 ---
 
 ## Executive Summary
@@ -499,56 +498,14 @@ echo "TG9vayB0aGlzIGlzIHlvdXIgY29va2llLgpGdW5GYWN0IDogVGhpcyBjb29raWUgY2FuIGNoYW
 
 **Answer:** `Yes`
 
-> No dedicated evidence screenshots were identified for the "top secret" or "cookie" questions in the Assets folder. `Screenshot 2026-12-29 194705.png` is included below as general supporting evidence from this phase — move or rename it if it belongs to a specific question.
-
-![Supporting evidence](https://raw.githubusercontent.com/vetementsvmnts/Active-Directory-Security-Operations/main/Offensive/RazorBlack/Assets/Screenshot%202026-12-29%20194705.png)
-
 ---
 
-## 13. Evidence Packaging & Room Completion
-
-```bash
-mkdir -p ~/razorblack-evidence/{Screenshots,text}
-
-cd ~/razorblack
-john --format=krb5asrep --show asrep_hashes.txt > ~/razorblack-evidence/text/asrep-cracked.txt
-john --format=krb5tgs --show kerberoast_hashes.txt > ~/razorblack-evidence/text/kerberoast-cracked.txt
-john --show ziphash.txt | head -3 > ~/razorblack-evidence/text/zip-cracked.txt
-grep -i "lvetrova" 27-live-ntds-dump.txt > ~/razorblack-evidence/text/lvetrova-hash.txt
-grep -i "Administrator:500" 27-live-ntds-dump.txt > ~/razorblack-evidence/text/admin-hash.txt
-cat chat_log_20210222143423.txt > ~/razorblack-evidence/text/chat-log.txt
-```
-
-Push the structure to the repo:
-
-```bash
-# Copy evidence into your cloned repo folder and commit
-cp -r ~/razorblack-evidence/* /path/to/Active-Directory-Security-Operations/Offensive/RazorBlack/
-cd /path/to/Active-Directory-Security-Operations
-git add .
-git commit -m "docs(assessments): add RazorBlack AD attack chain and detection coverage"
-git push
-```
 
 ![Room completion](https://raw.githubusercontent.com/vetementsvmnts/Active-Directory-Security-Operations/main/Offensive/RazorBlack/Assets/RazorBlack-RoomCompletion.png)
 
 ---
 
-## Final Answer Summary
 
-| Question | Answer | Evidence file |
-|---|---|---|
-| Domain Name | `raz0rblack.thm` | `Domain-Name.png` |
-| Steven's Flag | `THM{ab53e05c9a98def00314a14ccbfa8104}` | `Steven Flag.png` |
-| Zip file's password | `electromagnetismo` | `Zip-Password.png` |
-| Ljudmila's Hash | `f220d3988deb3f516c73f40ee16c431d` | `Ljudmila's Hash.png` |
-| Ljudmila's Flag | `THM{694362e877adef0d85a92e6d17551fe4}` | *(not yet captured)* |
-| Xyan1d3's password | `cyanide9amine5628` | `HashCrack.png` |
-| Xyan1d3's Flag | `THM{62ca7e0b901aa8f0b233cade0839b5bb}` | *(not yet captured)* |
-| Root Flag | `THM{1b4f46cc4fba46348273d18dc91da20d}` | `Root-Flag.png` |
-| Tyson's Flag | `THM{5144f2c4107b7cab04916724e3749fb0}` | `Tyson's-flag.png` |
-| Complete top secret | `:wq` | *(not yet captured)* |
-| Cookie | `Yes` | *(not yet captured)* |
 
 ---
 
